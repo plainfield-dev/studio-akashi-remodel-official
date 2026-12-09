@@ -1,6 +1,6 @@
 /* ==========================================================================
    Site Configuration — Studio AKASHI
-   公開後に差し替える設定値（ココナラ/ランサーズURL・プロフィール公開名・画像）を
+   公開後に差し替える設定値（問い合わせフォームURL・Instagram URL・プロフィール公開名・画像）を
    このファイルに一元化しています。
    ========================================================================== */
 
@@ -20,29 +20,18 @@ window.STUDIO_AKASHI_CONFIG = {
   },
 
   /**
-   * お問い合わせ・出品ページ窓口（差し替え箇所）
+   * 直接お問い合わせ窓口（問い合わせフォーム・Instagram DM）
    * ------------------------------------------------------------------------
-   * ココナラ・ランサーズの出品ページURLが確定したら、url に "https://..." を
-   * 設定するだけで全ページの該当ボタンが自動的に外部リンクとして有効化されます。
-   * url が空文字 "" の間は「準備中（クリック不可＋案内表示）」となります。
+   * 1. Formspree（https://formspree.io/）でフォームを作成し、発行された
+   *    エンドポイントURL（例: "https://formspree.io/f/XXXXXXXX"）を
+   *    formEndpoint に設定すると、フォーム送信が自動的に有効化されます。
+   *    ※メールアドレス自体は表示・ソースともに一切記載しない運用です。
+   * 2. Instagram DM のリンク先は instagramUrl で一元管理しています。
    */
-  platforms: {
-    coconala: {
-      name: "ココナラ",
-      url: "", // 例: "https://coconala.com/users/XXXXXXX"
-      ctaLabel: "ココナラの出品ページへ進む",
-      pendingLabel: "ココナラ出品ページ",
-      activeNote: "ココナラの出品ページから、サービス詳細の確認・お見積り相談・ご依頼が可能です。",
-      pendingNote: "出品ページは現在準備中です。公開後、こちらから直接ご相談・お見積りいただけます。"
-    },
-    lancers: {
-      name: "ランサーズ",
-      url: "", // 例: "https://www.lancers.jp/profile/XXXXXXX"
-      ctaLabel: "ランサーズの出品ページへ進む",
-      pendingLabel: "ランサーズ出品ページ",
-      activeNote: "ランサーズのページから、ご相談・直接依頼・お見積りのやり取りが可能です。",
-      pendingNote: "出品ページは現在準備中です。公開後、こちらから直接ご相談・ご依頼いただけます。"
-    }
+  contact: {
+    formEndpoint: "", // 例: "https://formspree.io/f/XXXXXXXX"
+    instagramUrl: "https://www.instagram.com/studioakashijp",
+    instagramHandle: "@studioakashijp"
   },
 
   /**
