@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://plainfield-dev.github.io/studio-akashi-remodel-official/sitemap.xml

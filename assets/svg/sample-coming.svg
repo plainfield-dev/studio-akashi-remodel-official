@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="その他業種の見本サイト 順次追加予定のプレビューグラフィック">
+  <defs>
+    <linearGradient id="comeBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1824"/>
+      <stop offset="100%" stop-color="#163044"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#comeBg)"/>
+
+  <!-- Blueprint Frame -->
+  <rect x="70" y="62" width="1060" height="626" rx="12" fill="#0f2131" stroke="#5fb6d6" stroke-opacity="0.3" stroke-width="1.4" stroke-dasharray="8 8"/>
+
+  <!-- Geometric Horizon Wave -->
+  <path d="M 110 540 Q 380 500 650 540 T 1090 532" fill="none" stroke="#5fb6d6" stroke-opacity="0.34" stroke-width="1.6"/>
+  <path d="M 110 578 Q 400 542 690 578 T 1090 570" fill="none" stroke="#d6b685" stroke-opacity="0.24" stroke-width="1.2"/>
+
+  <!-- Center Architectural Emblem -->
+  <circle cx="886" cy="336" r="120" fill="none" stroke="#f4f7fa" stroke-opacity="0.16" stroke-width="1.2"/>
+  <circle cx="886" cy="336" r="80" fill="none" stroke="#5fb6d6" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="4 6"/>
+  <line x1="886" y1="286" x2="886" y2="386" stroke="#d6b685" stroke-width="2" stroke-linecap="round"/>
+  <line x1="836" y1="336" x2="936" y2="336" stroke="#d6b685" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Copy -->
+  <text x="128" y="226" fill="#5fb6d6" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" letter-spacing="4">04+ / NEXT SAMPLES</text>
+  <text x="128" y="302" fill="#f4f7fa" font-family="Shippori Mincho, serif" font-size="44" font-weight="500" letter-spacing="4">ほか業種も順次追加予定</text>
+  <text x="128" y="362" fill="#c9d7e3" font-family="Noto Sans JP, sans-serif" font-size="20">飲食・美容院・ネイルに続き、順次公開予定</text>
+  <text x="128" y="398" fill="#93a7ba" font-family="Noto Sans JP, sans-serif" font-size="17">業種ごとの課題に合わせた設計見本を追加してまいります</text>
+</svg>

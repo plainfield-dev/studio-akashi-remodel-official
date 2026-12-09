@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Layer 1: Design Tokens — Studio AKASHI Remodel Official
+   Isaac Palette (60-30-10) × dinggao Refractive Glass & Physics × iOS Craft
+   ========================================================================== */
+
+:root {
+  /* 60% — Warm Light Canvas & Surfaces (Gesso & Linen) */
+  --gesso-50: #F9F8F5;
+  --gesso-100: #F0EEE8;
+  --linen-100: #F4EEE3;
+  --surface-white: #FFFFFF;
+
+  --bg-canvas: var(--gesso-50);
+  --bg-surface: var(--gesso-100);
+  --bg-linen: var(--linen-100);
+  --bg-card: var(--surface-white);
+
+  /* 30% — Carbon 950 Ink & Warm Carbon-Tinted Grays */
+  --carbon-950: #2B1D1A;
+  --carbon-800: #463734;
+  --carbon-700: #5E504C;
+  --carbon-500: #7B6E6A;
+  --carbon-300: #B3A8A3;
+
+  --ink-primary: var(--carbon-950);
+  --ink-secondary: var(--carbon-700);
+  --ink-muted: var(--carbon-500);
+  --ink-on-carbon: #FFFFFF;
+  --ink-on-carbon-soft: rgba(255, 255, 255, 0.82);
+
+  /* 10% — Single Accent: Cobalt 600 (Links, Selected, Clickable ONLY) */
+  --cobalt-600: #175AE4;
+  --cobalt-700: #1248B8;
+  --cobalt-tint: #EAF1FE;
+  --cobalt-border: rgba(23, 90, 228, 0.22);
+
+  /* Exception: LINE Official Brand Green */
+  --line-green: #06C755;
+  --line-green-hover: #05B04B;
+  --line-green-ink: #FFFFFF;
+
+  /* Unified Pastel Badges (Pale Ground + Deep Same-Hue Ink) */
+  --badge-cobalt-bg: #E8F0FE;
+  --badge-cobalt-ink: #1248B8;
+  --badge-linen-bg: #F6EFE0;
+  --badge-linen-ink: #7A541C;
+  --badge-neutral-bg: #EFECE6;
+  --badge-neutral-ink: #4A3B37;
+  --badge-sage-bg: #E7F6EC;
+  --badge-sage-ink: #0E6B35;
+
+  /* Carbon-Tinted Hairlines & Borders */
+  --line-subtle: rgba(43, 29, 26, 0.09);
+  --line-medium: rgba(43, 29, 26, 0.16);
+  --line-strong: rgba(43, 29, 26, 0.28);
+
+  /* Refractive Frosted Glass Tokens (dinggao × iOS) */
+  --glass-bg: rgba(249, 248, 245, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-bg-dock: rgba(249, 248, 245, 0.76);
+  --glass-border: rgba(43, 29, 26, 0.11);
+  --glass-rim-top: rgba(255, 255, 255, 0.92);
+  --glass-refract-radius: 25.5px;
+  --glass-chroma-cyan: rgba(23, 90, 228, 0.11);
+  --glass-chroma-warm: rgba(186, 108, 52, 0.09);
+
+  /* Carbon-Tinted Shadows (Warm Ambient Depth) */
+  --shadow-xs: 0 2px 10px rgba(43, 29, 26, 0.05);
+  --shadow-subtle: 0 10px 28px rgba(43, 29, 26, 0.065), 0 2px 6px rgba(43, 29, 26, 0.035);
+  --shadow-soft: 0 20px 48px rgba(43, 29, 26, 0.095), 0 4px 12px rgba(43, 29, 26, 0.045);
+  --shadow-glass:
+    0 18px 42px rgba(43, 29, 26, 0.10),
+    0 2px 8px rgba(43, 29, 26, 0.05),
+    inset 0 1px 0 var(--glass-rim-top),
+    inset 0 -1px 0 rgba(43, 29, 26, 0.06);
+
+  /* Typography */
+  --font-serif-jp: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-sans-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-sans-en: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Fluid Type Scale — Clear, Readable iOS-Grade Hierarchy */
+  --text-caption: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: clamp(1rem, 0.985rem + 0.14vw, 1.0625rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.32vw, 1.22rem);
+  --text-h3: clamp(1.22rem, 1.12rem + 0.45vw, 1.48rem);
+  --text-h2: clamp(1.62rem, 1.3rem + 1.4vw, 2.42rem);
+  --text-h1: clamp(1.8rem, 1.35rem + 1.75vw, 2.9rem);
+  --text-stat: clamp(2.1rem, 1.65rem + 1.8vw, 3.15rem);
+
+  /* Layout, Spacing & iOS Touch Targets */
+  --container-max: 1220px;
+  --container-narrow: 920px;
+  --gutter: clamp(18px, 4.5vw, 56px);
+  --section-pad-y: clamp(72px, 9vw, 132px);
+  --header-height: 78px;
+  --tap-min: 48px;
+
+  /* Border Radius */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  /* Motion — dinggao Precision Curves & 5.5s Loop Cycle */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.28s;
+  --duration-base: 0.56s;
+  --duration-slow: 0.86s;
+  --loop-cycle: 5.5s;
+
+  /* Z-index Scale */
+  --z-watermark: 0;
+  --z-base: 1;
+  --z-subnav: 50;
+  --z-header: 100;
+  --z-progress: 120;
+  --z-floating: 150;
+  --z-drawer: 200;
+  --z-skip: 400;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 68px;
+  }
+}

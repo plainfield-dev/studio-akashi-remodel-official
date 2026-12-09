@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Studio AKASHI シンボルマーク">
+  <rect width="120" height="120" rx="28" fill="#2B1D1A"/>
+  <circle cx="60" cy="60" r="42" fill="none" stroke="#F9F8F5" stroke-opacity="0.18" stroke-width="1.5"/>
+  <!-- 135E Akashi Meridian axis -->
+  <line x1="60" y1="20" x2="60" y2="68" stroke="#F4EEE3" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Architectural A apex -->
+  <path d="M 38 72 L 60 28 L 82 72" fill="none" stroke="#F9F8F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Calm Akashi Strait horizon wave -->
+  <path d="M 24 80 Q 42 73 60 80 T 96 80" fill="none" stroke="#175AE4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 32 90 Q 46 86 60 90 T 88 90" fill="none" stroke="#F4EEE3" stroke-opacity="0.4" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Meridian point -->
+  <circle cx="60" cy="54" r="3.8" fill="#175AE4"/>
+</svg>

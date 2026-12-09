@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="美容院見本サイト HAIR &amp; HEAD SPA 梢のプレビューグラフィック">
+  <defs>
+    <linearGradient id="hairBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3f0e9"/>
+      <stop offset="100%" stop-color="#e3ded4"/>
+    </linearGradient>
+    <linearGradient id="sageArch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d5a4c"/>
+      <stop offset="100%" stop-color="#22322a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#hairBg)"/>
+
+  <!-- Editorial Browser Frame -->
+  <rect x="70" y="62" width="1060" height="626" rx="12" fill="#f7f5f0" stroke="#222523" stroke-opacity="0.15" stroke-width="1.4"/>
+  <line x1="70" y1="112" x2="1130" y2="112" stroke="#222523" stroke-opacity="0.1" stroke-width="1"/>
+  <circle cx="102" cy="87" r="5" fill="#3d5a4c"/>
+  <circle cx="122" cy="87" r="5" fill="#8a6447"/>
+  <circle cx="142" cy="87" r="5" fill="#222523" opacity="0.28"/>
+  <text x="180" y="92" fill="#5d635e" font-family="Plus Jakarta Sans, sans-serif" font-size="14" letter-spacing="2">studio-akashi-samples / hair</text>
+
+  <!-- Right Nordic Arch Composition -->
+  <g transform="translate(740, 186)">
+    <path d="M 0 140 A 136 136 0 0 1 272 140 L 272 414 L 0 414 Z" fill="url(#sageArch)"/>
+    <path d="M 28 152 A 108 108 0 0 1 244 152 L 244 388 L 28 388 Z" fill="none" stroke="#f4f2ec" stroke-opacity="0.28" stroke-width="1.2"/>
+    <!-- Botanical Branch Line -->
+    <path d="M 136 356 Q 134 252 152 132" fill="none" stroke="#c9a788" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 138 286 Q 100 264 88 228 Q 124 238 138 286 Z" fill="#a8c0b1" opacity="0.72"/>
+    <path d="M 142 238 Q 186 218 198 182 Q 158 194 142 238 Z" fill="#c9a788" opacity="0.75"/>
+    <path d="M 146 188 Q 112 164 108 130 Q 138 148 146 188 Z" fill="#f4f2ec" opacity="0.65"/>
+  </g>
+
+  <!-- Left Copy Composition -->
+  <text x="128" y="218" fill="#3d5a4c" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="600" letter-spacing="4">02 / HAIR SALON — NORDIC MINIMAL</text>
+  <text x="128" y="294" fill="#222523" font-family="Shippori Mincho, serif" font-size="44" font-weight="500" letter-spacing="4">HAIR &amp; HEAD SPA 梢</text>
+  <text x="128" y="344" fill="#8a6447" font-family="Plus Jakarta Sans, sans-serif" font-size="18" letter-spacing="5">KOZUE</text>
+  <line x1="128" y1="384" x2="480" y2="384" stroke="#3d5a4c" stroke-opacity="0.32" stroke-width="1.2"/>
+  <text x="128" y="432" fill="#454a46" font-family="Noto Sans JP, sans-serif" font-size="20">ミニマルモード × 北欧ナチュラル基調</text>
+  <text x="128" y="468" fill="#5d635e" font-family="Noto Sans JP, sans-serif" font-size="17">スタイル絞り込み・詳細モーダル・指名予約導線</text>
+
+  <!-- Palette Swatches -->
+  <g transform="translate(128, 536)">
+    <rect width="38" height="38" rx="4" fill="#edeae3" stroke="#222523" stroke-opacity="0.2"/>
+    <rect x="52" width="38" height="38" rx="4" fill="#3d5a4c"/>
+    <rect x="104" width="38" height="38" rx="4" fill="#8a6447"/>
+    <rect x="156" width="38" height="38" rx="4" fill="#222624"/>
+  </g>
+</svg>
