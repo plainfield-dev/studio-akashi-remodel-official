@@ -35,10 +35,10 @@ GitHub Pages（`main` ブランチ）で公開しています。
   - `isPlaceholderName`：確定後に `false` へ変更すると、プロフィールページの仮表記注記が自動的に非表示になります。
   - `imageSrc` / `imageAlt`：現在は仮SVGプレースホルダ（`./assets/svg/profile-placeholder.svg`）です。別画像へ差し替える場合はパスを変更してください。
 
-### 2. ココナラ・ランサーズの出品ページURL
-- 対象ファイル：**`js/config.js`**（`STUDIO_AKASHI_CONFIG.platforms`）
-  - `platforms.coconala.url` / `platforms.lancers.url` に `https://...` の出品ページURLを設定すると、`contact.html` の該当ボタンが「準備中（クリック不可）」から自動的に外部リンクボタンへ切り替わります。
-  - URLが空文字 `""` の間は「準備中（クリック不可＋案内表示）」として安全に表示されます（仮の `#` リンクは使用していません）。
+### 2. お問い合わせフォーム（Formspree）・Instagram DM
+- 対象ファイル：**`js/config.js`**（`STUDIO_AKASHI_CONFIG.contact`）
+  - `contact.formEndpoint` に Formspree で発行したフォームURL（例：`https://formspree.io/f/XXXXXXXX`）を設定すると、`contact.html` の問い合わせフォーム送信が自動的に有効化されます（メールアドレス自体はサイト表示・ソースコードに一切掲載しません）。
+  - `contact.instagramUrl` に Instagram DM のリンク先（`https://www.instagram.com/studioakashijp`）を設定しています。
 
 ### 3. Google Search Console 所有権確認メタタグ
 - 対象ファイル：**`index.html`**（`<head>` 内のコメント位置）

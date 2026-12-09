@@ -606,7 +606,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     12. Config-Driven Hydration (Profile & Coconala / Lancers Gateways)
+     12. Config-Driven Hydration (Profile, Instagram DM & Direct Contact Form)
      ------------------------------------------------------------------------ */
   const cfg = window.STUDIO_AKASHI_CONFIG;
   if (cfg) {
@@ -627,45 +627,142 @@
       });
     }
 
-    if (cfg.platforms) {
-      Object.keys(cfg.platforms).forEach((key) => {
-        const item = cfg.platforms[key];
-        const hasUrl = typeof item.url === "string" && /^https?:\/\//i.test(item.url.trim());
+    if (cfg.contact) {
+      const igUrl =
+        typeof cfg.contact.instagramUrl === "string" &&
+        /^https?:\/\//i.test(cfg.contact.instagramUrl.trim())
+          ? cfg.contact.instagramUrl.trim()
+          : "https://www.instagram.com/studioakashijp";
+      const igHandle = cfg.contact.instagramHandle || "@studioakashijp";
+      const formEndpoint =
+        typeof cfg.contact.formEndpoint === "string" &&
+        /^https?:\/\//i.test(cfg.contact.formEndpoint.trim())
+          ? cfg.contact.formEndpoint.trim()
+          : "";
 
-        document.querySelectorAll(`[data-platform-slot="${key}"]`).forEach((slot) => {
-          slot.innerHTML = "";
-          if (hasUrl) {
-            const link = document.createElement("a");
-            link.className = "btn btn-primary btn-full";
-            link.href = item.url.trim();
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.innerHTML =
-              `<span>${item.ctaLabel}</span>` +
-              `<svg class="btn-arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
-            slot.appendChild(link);
-          } else {
-            const pending = document.createElement("span");
-            pending.className = "btn-pending btn-full";
-            pending.setAttribute("role", "status");
-            pending.setAttribute("aria-disabled", "true");
-            pending.innerHTML =
-              `<span>${item.pendingLabel}</span>` +
-              `<span class="btn-pending-badge">準備中</span>`;
-            slot.appendChild(pending);
+      document.querySelectorAll("[data-instagram-link]").forEach((link) => {
+        link.href = igUrl;
+      });
+
+      const contactForm = document.querySelector("[data-contact-form]");
+      if (contactForm) {
+        if (formEndpoint) {
+          contactForm.setAttribute("action", formEndpoint);
+        }
+
+        const statusEl = contactForm.querySelector("[data-form-status]");
+        const submitBtn = contactForm.querySelector("[data-form-submit]");
+        const submitLabel = submitBtn ? submitBtn.querySelector("span") : null;
+        const defaultBtnText = submitLabel ? submitLabel.textContent : "この内容で送信する";
+
+        const setStatus = (type, message, includeIgLink) => {
+          if (!statusEl) return;
+          statusEl.hidden = false;
+          statusEl.className = `form-status form-status--${type}`;
+          statusEl.textContent = message;
+          if (includeIgLink) {
+            const br = document.createElement("br");
+            const a = document.createElement("a");
+            a.href = igUrl;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.className = "form-status-link";
+            a.textContent = `Instagram DM（${igHandle}）を開く ↗`;
+            statusEl.appendChild(br);
+            statusEl.appendChild(a);
+          }
+        };
+
+        contactForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const fields = [
+            { el: contactForm.querySelector('[name="name"]'), label: "お名前" },
+            { el: contactForm.querySelector('[name="contact"]'), label: "ご連絡先" },
+            { el: contactForm.querySelector('[name="message"]'), label: "ご相談内容" }
+          ];
+
+          let firstInvalid = null;
+          const missing = [];
+          fields.forEach(({ el, label }) => {
+            if (!el) return;
+            const isEmpty = !el.value.trim();
+            el.classList.toggle("is-invalid", isEmpty);
+            el.setAttribute("aria-invalid", isEmpty ? "true" : "false");
+            if (isEmpty) {
+              missing.push(label);
+              if (!firstInvalid) firstInvalid = el;
+            }
+          });
+
+          if (firstInvalid) {
+            setStatus("error", `未入力の必須項目があります：${missing.join("・")}`, false);
+            firstInvalid.focus();
+            return;
+          }
+
+          const honeypot = contactForm.querySelector('[name="_gotcha"]');
+          if (honeypot && honeypot.value.trim()) {
+            contactForm.reset();
+            setStatus("success", "お問い合わせを受け付けました。原則24時間以内にご返信いたします。", false);
+            return;
+          }
+
+          if (!formEndpoint) {
+            setStatus(
+              "info",
+              "現在、問い合わせフォームの受信設定を準備中です。恐れ入りますが、すぐにご連絡いただけるInstagram DMより直接ご相談ください。",
+              true
+            );
+            return;
+          }
+
+          if (submitBtn) submitBtn.disabled = true;
+          if (submitLabel) submitLabel.textContent = "送信中...";
+          setStatus("info", "送信しています。しばらくお待ちください...", false);
+
+          try {
+            const res = await fetch(formEndpoint, {
+              method: "POST",
+              body: new FormData(contactForm),
+              headers: { Accept: "application/json" }
+            });
+
+            if (res.ok) {
+              contactForm.reset();
+              setStatus(
+                "success",
+                "お問い合わせを受け付けました。内容を確認のうえ、原則24時間以内にご返信いたします。",
+                false
+              );
+            } else {
+              setStatus(
+                "error",
+                "送信に失敗しました。時間をおいて再度お試しいただくか、Instagram DMより直接ご連絡ください。",
+                true
+              );
+            }
+          } catch (_) {
+            setStatus(
+              "error",
+              "通信エラーが発生しました。ネットワークをご確認のうえ再度お試しいただくか、Instagram DMよりご連絡ください。",
+              true
+            );
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+            if (submitLabel) submitLabel.textContent = defaultBtnText;
           }
         });
 
-        document.querySelectorAll(`[data-platform-badge="${key}"]`).forEach((badge) => {
-          badge.textContent = hasUrl ? "受付中" : "準備中";
-          badge.classList.toggle("tag--sea", hasUrl);
-          badge.classList.toggle("tag--sand", !hasUrl);
+        contactForm.querySelectorAll("input, textarea").forEach((el) => {
+          el.addEventListener("input", () => {
+            if (el.classList.contains("is-invalid") && el.value.trim()) {
+              el.classList.remove("is-invalid");
+              el.setAttribute("aria-invalid", "false");
+            }
+          });
         });
-
-        document.querySelectorAll(`[data-platform-note="${key}"]`).forEach((note) => {
-          note.textContent = hasUrl ? item.activeNote : item.pendingNote;
-        });
-      });
+      }
     }
   }
 })();
