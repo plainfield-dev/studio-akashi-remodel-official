@@ -29,7 +29,7 @@ window.STUDIO_AKASHI_CONFIG = {
    * 2. Instagram DM のリンク先は instagramUrl で一元管理しています。
    */
   contact: {
-    formEndpoint: "", // 例: "https://formspree.io/f/XXXXXXXX"
+    formEndpoint: "https://formspree.io/f/xqpbeape",
     instagramUrl: "https://www.instagram.com/studioakashijp",
     instagramHandle: "@studioakashijp"
   },
